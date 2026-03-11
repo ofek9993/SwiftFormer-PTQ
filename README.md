@@ -54,16 +54,6 @@ The Hessian H per layer is estimated from 128 calibration images via forward hoo
 
 See [quantization_report.pdf](quantization_report.pdf) for the full technical report with code snippets and analysis.
 
-## Setup
-
-### Docker (recommended)
-
-```bash
-docker build -t swiftformer_dev .
-docker run -d --gpus all --name swiftformer_dev \
-    -v $(pwd):/workspace \
-    swiftformer_dev sleep infinity
-```
 
 ### Manual
 
@@ -101,19 +91,7 @@ This runs 4 experiments sequentially:
 
 Each experiment tests 4-bit, 3-bit, and 2-bit quantization.
 
-### Run a single experiment
 
-```bash
-# RTN baseline (no calibration needed)
-docker exec swiftformer_dev python3 /workspace/swiftformer_eval_pipeline.py \
-    --method rtn --wbits 4 3 2 --layers linear_pw --nsamples 1000
-
-# Full pipeline: GPTQ + rotation + calibration
-docker exec swiftformer_dev python3 /workspace/swiftformer_eval_pipeline.py \
-    --method quip --wbits 4 3 --layers linear_pw \
-    --gptq --calib --nsamples_calib 128 --rescale \
-    --seed 42 --nsamples 872
-```
 
 ### Key arguments
 
@@ -130,12 +108,7 @@ docker exec swiftformer_dev python3 /workspace/swiftformer_eval_pipeline.py \
 | `--seed 42` | Random seed for reproducibility |
 | `--nsamples 872` | Number of evaluation images |
 
-### Generate the PDF report
 
-```bash
-docker exec swiftformer_dev pip install reportlab
-docker exec swiftformer_dev python3 /workspace/generate_report.py
-# Output: quantization_report.pdf
 ```
 
 ## File Structure
