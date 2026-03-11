@@ -1,0 +1,1732 @@
+{
+  "swiftformer.patch_embed.patch_embedding.0": {
+    "name": "swiftformer.patch_embed.patch_embedding.0",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      24,
+      112,
+      112
+    ],
+    "min": -4.2028913497924805,
+    "max": 5.073085308074951,
+    "mean": 0.15579433739185333,
+    "std": 1.0296432971954346
+  },
+  "swiftformer.patch_embed.patch_embedding.1": {
+    "name": "swiftformer.patch_embed.patch_embedding.1",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      24,
+      112,
+      112
+    ],
+    "min": -12.402493476867676,
+    "max": 13.475089073181152,
+    "mean": 0.46424034237861633,
+    "std": 1.4740036725997925
+  },
+  "swiftformer.patch_embed.patch_embedding.3": {
+    "name": "swiftformer.patch_embed.patch_embedding.3",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -20.643953323364258,
+    "max": 18.992652893066406,
+    "mean": 0.22599714994430542,
+    "std": 3.470888137817383
+  },
+  "swiftformer.patch_embed.patch_embedding.4": {
+    "name": "swiftformer.patch_embed.patch_embedding.4",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -1.734411358833313,
+    "max": 3.0893590450286865,
+    "mean": 0.1179644763469696,
+    "std": 0.4490678906440735
+  },
+  "swiftformer.encoder.network.0.blocks.0.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.0.blocks.0.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -10.629398345947266,
+    "max": 6.362178325653076,
+    "mean": -0.8436647653579712,
+    "std": 2.9969940185546875
+  },
+  "swiftformer.encoder.network.0.blocks.0.norm": {
+    "name": "swiftformer.encoder.network.0.blocks.0.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -35.599674224853516,
+    "max": 42.17265319824219,
+    "mean": -0.07218185067176819,
+    "std": 2.7298686504364014
+  },
+  "swiftformer.encoder.network.0.blocks.0.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.0.blocks.0.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      192,
+      56,
+      56
+    ],
+    "min": -73.27684020996094,
+    "max": 34.677730560302734,
+    "mean": -0.6135172843933105,
+    "std": 3.6067087650299072
+  },
+  "swiftformer.encoder.network.0.blocks.0.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.0.blocks.0.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -50.91179275512695,
+    "max": 42.990535736083984,
+    "mean": -0.7315675616264343,
+    "std": 4.505612850189209
+  },
+  "swiftformer.encoder.network.0.blocks.1.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.0.blocks.1.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -5.357470512390137,
+    "max": 4.357570171356201,
+    "mean": -0.043595027178525925,
+    "std": 1.427379846572876
+  },
+  "swiftformer.encoder.network.0.blocks.1.norm": {
+    "name": "swiftformer.encoder.network.0.blocks.1.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -41.059486389160156,
+    "max": 26.994863510131836,
+    "mean": -0.009243731386959553,
+    "std": 3.053725004196167
+  },
+  "swiftformer.encoder.network.0.blocks.1.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.0.blocks.1.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      192,
+      56,
+      56
+    ],
+    "min": -32.307987213134766,
+    "max": 25.620359420776367,
+    "mean": -0.7154444456100464,
+    "std": 2.876072883605957
+  },
+  "swiftformer.encoder.network.0.blocks.1.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.0.blocks.1.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -14.545302391052246,
+    "max": 28.465486526489258,
+    "mean": 0.1358676552772522,
+    "std": 2.795138120651245
+  },
+  "swiftformer.encoder.network.0.blocks.2.local_representation.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.0.blocks.2.local_representation.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -0.99845290184021,
+    "max": 1.4026498794555664,
+    "mean": 0.06330519169569016,
+    "std": 0.30616486072540283
+  },
+  "swiftformer.encoder.network.0.blocks.2.local_representation.norm": {
+    "name": "swiftformer.encoder.network.0.blocks.2.local_representation.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -15.377099990844727,
+    "max": 14.211384773254395,
+    "mean": -0.007741425186395645,
+    "std": 1.7794471979141235
+  },
+  "swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -13.645201683044434,
+    "max": 15.11336612701416,
+    "mean": -0.23899304866790771,
+    "std": 1.8373363018035889
+  },
+  "swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -6.793270111083984,
+    "max": 6.3729567527771,
+    "mean": -0.5842616558074951,
+    "std": 1.2600696086883545
+  },
+  "swiftformer.encoder.network.0.blocks.2.attn.to_query": {
+    "name": "swiftformer.encoder.network.0.blocks.2.attn.to_query",
+    "type": "Linear",
+    "shape": [
+      1,
+      3136,
+      48
+    ],
+    "min": -8.152997970581055,
+    "max": 8.313034057617188,
+    "mean": 0.001729953452013433,
+    "std": 0.9326996803283691
+  },
+  "swiftformer.encoder.network.0.blocks.2.attn.to_key": {
+    "name": "swiftformer.encoder.network.0.blocks.2.attn.to_key",
+    "type": "Linear",
+    "shape": [
+      1,
+      3136,
+      48
+    ],
+    "min": -4.152905464172363,
+    "max": 4.848213195800781,
+    "mean": -0.09303135424852371,
+    "std": 0.7130017876625061
+  },
+  "swiftformer.encoder.network.0.blocks.2.attn.proj": {
+    "name": "swiftformer.encoder.network.0.blocks.2.attn.proj",
+    "type": "Linear",
+    "shape": [
+      1,
+      3136,
+      48
+    ],
+    "min": -48.75968933105469,
+    "max": 60.137779235839844,
+    "mean": -0.18391770124435425,
+    "std": 10.014277458190918
+  },
+  "swiftformer.encoder.network.0.blocks.2.attn.final": {
+    "name": "swiftformer.encoder.network.0.blocks.2.attn.final",
+    "type": "Linear",
+    "shape": [
+      1,
+      3136,
+      48
+    ],
+    "min": -23.362215042114258,
+    "max": 73.144775390625,
+    "mean": 1.3738902807235718,
+    "std": 9.222826957702637
+  },
+  "swiftformer.encoder.network.0.blocks.2.linear.norm1": {
+    "name": "swiftformer.encoder.network.0.blocks.2.linear.norm1",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -9.012470245361328,
+    "max": 13.251592636108398,
+    "mean": 0.3234647214412689,
+    "std": 1.7504141330718994
+  },
+  "swiftformer.encoder.network.0.blocks.2.linear.fc1": {
+    "name": "swiftformer.encoder.network.0.blocks.2.linear.fc1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      192,
+      56,
+      56
+    ],
+    "min": -14.497809410095215,
+    "max": 7.1236252784729,
+    "mean": -1.6619046926498413,
+    "std": 1.835656762123108
+  },
+  "swiftformer.encoder.network.0.blocks.2.linear.fc2": {
+    "name": "swiftformer.encoder.network.0.blocks.2.linear.fc2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      48,
+      56,
+      56
+    ],
+    "min": -6.005976676940918,
+    "max": 4.915359973907471,
+    "mean": -0.031079236418008804,
+    "std": 0.8554316759109497
+  },
+  "swiftformer.encoder.network.1.proj": {
+    "name": "swiftformer.encoder.network.1.proj",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -11.96621322631836,
+    "max": 10.568414688110352,
+    "mean": 0.050683289766311646,
+    "std": 2.49493408203125
+  },
+  "swiftformer.encoder.network.1.norm": {
+    "name": "swiftformer.encoder.network.1.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -2.36435604095459,
+    "max": 2.2177863121032715,
+    "mean": -0.009136381559073925,
+    "std": 0.41513606905937195
+  },
+  "swiftformer.encoder.network.2.blocks.0.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.2.blocks.0.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -1.32286536693573,
+    "max": 1.2284150123596191,
+    "mean": 0.0033879298716783524,
+    "std": 0.3248792290687561
+  },
+  "swiftformer.encoder.network.2.blocks.0.norm": {
+    "name": "swiftformer.encoder.network.2.blocks.0.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -6.242457866668701,
+    "max": 5.621282577514648,
+    "mean": -0.043405115604400635,
+    "std": 0.8710384368896484
+  },
+  "swiftformer.encoder.network.2.blocks.0.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.2.blocks.0.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      256,
+      28,
+      28
+    ],
+    "min": -7.013969421386719,
+    "max": 3.9138882160186768,
+    "mean": -0.7651594281196594,
+    "std": 0.9394786357879639
+  },
+  "swiftformer.encoder.network.2.blocks.0.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.2.blocks.0.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -3.225628137588501,
+    "max": 3.4128756523132324,
+    "mean": -0.005886014550924301,
+    "std": 0.6513792276382446
+  },
+  "swiftformer.encoder.network.2.blocks.1.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.2.blocks.1.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -1.1826896667480469,
+    "max": 1.196759819984436,
+    "mean": 0.020566370338201523,
+    "std": 0.3656298816204071
+  },
+  "swiftformer.encoder.network.2.blocks.1.norm": {
+    "name": "swiftformer.encoder.network.2.blocks.1.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -8.07961368560791,
+    "max": 6.63899040222168,
+    "mean": 0.001204061321914196,
+    "std": 1.005614161491394
+  },
+  "swiftformer.encoder.network.2.blocks.1.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.2.blocks.1.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      256,
+      28,
+      28
+    ],
+    "min": -7.637698173522949,
+    "max": 5.96204137802124,
+    "mean": -0.5269957780838013,
+    "std": 0.9694863557815552
+  },
+  "swiftformer.encoder.network.2.blocks.1.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.2.blocks.1.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -6.165361404418945,
+    "max": 4.740081310272217,
+    "mean": 0.04265648126602173,
+    "std": 0.792447566986084
+  },
+  "swiftformer.encoder.network.2.blocks.2.local_representation.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.2.blocks.2.local_representation.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -0.6483755111694336,
+    "max": 0.8171758055686951,
+    "mean": -0.031139999628067017,
+    "std": 0.21704073250293732
+  },
+  "swiftformer.encoder.network.2.blocks.2.local_representation.norm": {
+    "name": "swiftformer.encoder.network.2.blocks.2.local_representation.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -6.954169273376465,
+    "max": 8.783740997314453,
+    "mean": -0.0045357211492955685,
+    "std": 1.0495727062225342
+  },
+  "swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -10.148880958557129,
+    "max": 8.076871871948242,
+    "mean": -0.16632352769374847,
+    "std": 1.0826948881149292
+  },
+  "swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -6.378352642059326,
+    "max": 4.702077388763428,
+    "mean": 0.053346868604421616,
+    "std": 0.9024810194969177
+  },
+  "swiftformer.encoder.network.2.blocks.2.attn.to_query": {
+    "name": "swiftformer.encoder.network.2.blocks.2.attn.to_query",
+    "type": "Linear",
+    "shape": [
+      1,
+      784,
+      64
+    ],
+    "min": -13.175134658813477,
+    "max": 1.4736939668655396,
+    "mean": -0.19808514416217804,
+    "std": 1.2249575853347778
+  },
+  "swiftformer.encoder.network.2.blocks.2.attn.to_key": {
+    "name": "swiftformer.encoder.network.2.blocks.2.attn.to_key",
+    "type": "Linear",
+    "shape": [
+      1,
+      784,
+      64
+    ],
+    "min": -2.316774845123291,
+    "max": 9.148033142089844,
+    "mean": 0.154796302318573,
+    "std": 0.9584515690803528
+  },
+  "swiftformer.encoder.network.2.blocks.2.attn.proj": {
+    "name": "swiftformer.encoder.network.2.blocks.2.attn.proj",
+    "type": "Linear",
+    "shape": [
+      1,
+      784,
+      64
+    ],
+    "min": -4.253723621368408,
+    "max": 4.30291223526001,
+    "mean": 0.053455110639333725,
+    "std": 0.8546907901763916
+  },
+  "swiftformer.encoder.network.2.blocks.2.attn.final": {
+    "name": "swiftformer.encoder.network.2.blocks.2.attn.final",
+    "type": "Linear",
+    "shape": [
+      1,
+      784,
+      64
+    ],
+    "min": -5.7671732902526855,
+    "max": 5.287801742553711,
+    "mean": 0.024798249825835228,
+    "std": 1.205070972442627
+  },
+  "swiftformer.encoder.network.2.blocks.2.linear.norm1": {
+    "name": "swiftformer.encoder.network.2.blocks.2.linear.norm1",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -7.482607841491699,
+    "max": 6.751326084136963,
+    "mean": 0.09756222367286682,
+    "std": 1.0495188236236572
+  },
+  "swiftformer.encoder.network.2.blocks.2.linear.fc1": {
+    "name": "swiftformer.encoder.network.2.blocks.2.linear.fc1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      256,
+      28,
+      28
+    ],
+    "min": -8.58469009399414,
+    "max": 4.868981838226318,
+    "mean": -1.310693383216858,
+    "std": 1.100954294204712
+  },
+  "swiftformer.encoder.network.2.blocks.2.linear.fc2": {
+    "name": "swiftformer.encoder.network.2.blocks.2.linear.fc2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      64,
+      28,
+      28
+    ],
+    "min": -3.1245665550231934,
+    "max": 3.8567562103271484,
+    "mean": -0.03941263630986214,
+    "std": 0.6289363503456116
+  },
+  "swiftformer.encoder.network.3.proj": {
+    "name": "swiftformer.encoder.network.3.proj",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -7.117814064025879,
+    "max": 7.902412414550781,
+    "mean": -0.048367906361818314,
+    "std": 1.7948602437973022
+  },
+  "swiftformer.encoder.network.3.norm": {
+    "name": "swiftformer.encoder.network.3.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.7419898509979248,
+    "max": 0.8905883431434631,
+    "mean": 0.0040284935384988785,
+    "std": 0.09505041688680649
+  },
+  "swiftformer.encoder.network.4.blocks.0.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.0.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.4542272388935089,
+    "max": 0.6303732991218567,
+    "mean": -0.008319933898746967,
+    "std": 0.1546909362077713
+  },
+  "swiftformer.encoder.network.4.blocks.0.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.0.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -2.7751858234405518,
+    "max": 3.1592671871185303,
+    "mean": -0.0015000971034169197,
+    "std": 0.45590445399284363
+  },
+  "swiftformer.encoder.network.4.blocks.0.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.0.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -6.050709247589111,
+    "max": 3.157214879989624,
+    "mean": -0.8819071650505066,
+    "std": 0.7922959923744202
+  },
+  "swiftformer.encoder.network.4.blocks.0.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.0.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -3.6101250648498535,
+    "max": 2.889404535293579,
+    "mean": -0.036395344883203506,
+    "std": 0.629180371761322
+  },
+  "swiftformer.encoder.network.4.blocks.1.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.1.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.4917200207710266,
+    "max": 0.3974767029285431,
+    "mean": -0.0105216009542346,
+    "std": 0.1424822360277176
+  },
+  "swiftformer.encoder.network.4.blocks.1.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.1.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -3.9400405883789062,
+    "max": 3.794989824295044,
+    "mean": -0.005344323348253965,
+    "std": 0.5001063346862793
+  },
+  "swiftformer.encoder.network.4.blocks.1.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.1.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -5.491097450256348,
+    "max": 3.2873165607452393,
+    "mean": -0.8297984004020691,
+    "std": 0.804142951965332
+  },
+  "swiftformer.encoder.network.4.blocks.1.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.1.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -7.394292831420898,
+    "max": 4.54182243347168,
+    "mean": -0.020423125475645065,
+    "std": 0.778529167175293
+  },
+  "swiftformer.encoder.network.4.blocks.2.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.2.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.4905043840408325,
+    "max": 0.49778926372528076,
+    "mean": 0.009841359220445156,
+    "std": 0.1348637044429779
+  },
+  "swiftformer.encoder.network.4.blocks.2.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.2.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -2.670799970626831,
+    "max": 2.5925071239471436,
+    "mean": -0.01120031252503395,
+    "std": 0.5248099565505981
+  },
+  "swiftformer.encoder.network.4.blocks.2.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.2.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -6.406850814819336,
+    "max": 2.9476442337036133,
+    "mean": -1.1630934476852417,
+    "std": 0.9273251891136169
+  },
+  "swiftformer.encoder.network.4.blocks.2.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.2.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.171724796295166,
+    "max": 3.209231376647949,
+    "mean": -0.025324219837784767,
+    "std": 0.6635672450065613
+  },
+  "swiftformer.encoder.network.4.blocks.3.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.3.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.5489366054534912,
+    "max": 0.6614069938659668,
+    "mean": 0.011946560814976692,
+    "std": 0.1748737096786499
+  },
+  "swiftformer.encoder.network.4.blocks.3.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.3.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -2.2521939277648926,
+    "max": 2.109126329421997,
+    "mean": 0.009254319593310356,
+    "std": 0.4268220067024231
+  },
+  "swiftformer.encoder.network.4.blocks.3.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.3.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -4.2704973220825195,
+    "max": 2.802471160888672,
+    "mean": -0.749506950378418,
+    "std": 0.7179843783378601
+  },
+  "swiftformer.encoder.network.4.blocks.3.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.3.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -5.685450553894043,
+    "max": 6.2360005378723145,
+    "mean": 0.008279952220618725,
+    "std": 0.7079218626022339
+  },
+  "swiftformer.encoder.network.4.blocks.4.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.4.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.8703681826591492,
+    "max": 0.5952914953231812,
+    "mean": 0.0005166298942640424,
+    "std": 0.13957653939723969
+  },
+  "swiftformer.encoder.network.4.blocks.4.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.4.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -2.8185744285583496,
+    "max": 2.558380126953125,
+    "mean": 0.0030324961990118027,
+    "std": 0.46681103110313416
+  },
+  "swiftformer.encoder.network.4.blocks.4.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.4.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -5.069307327270508,
+    "max": 3.5287370681762695,
+    "mean": -1.0022022724151611,
+    "std": 0.808509111404419
+  },
+  "swiftformer.encoder.network.4.blocks.4.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.4.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -3.1567940711975098,
+    "max": 3.728721857070923,
+    "mean": -0.016547149047255516,
+    "std": 0.5768783092498779
+  },
+  "swiftformer.encoder.network.4.blocks.5.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.5.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.4784947633743286,
+    "max": 0.5247151255607605,
+    "mean": -0.008291906677186489,
+    "std": 0.1298326551914215
+  },
+  "swiftformer.encoder.network.4.blocks.5.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.5.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -5.455753326416016,
+    "max": 4.3391900062561035,
+    "mean": -0.0030696874018758535,
+    "std": 0.4682456851005554
+  },
+  "swiftformer.encoder.network.4.blocks.5.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.5.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -6.027019500732422,
+    "max": 3.3061916828155518,
+    "mean": -0.7716202735900879,
+    "std": 0.7978038787841797
+  },
+  "swiftformer.encoder.network.4.blocks.5.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.5.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -3.997527599334717,
+    "max": 3.7272658348083496,
+    "mean": 0.02567818947136402,
+    "std": 0.6202725172042847
+  },
+  "swiftformer.encoder.network.4.blocks.6.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.6.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.39077091217041016,
+    "max": 0.49926337599754333,
+    "mean": -0.0008328839321620762,
+    "std": 0.1220933273434639
+  },
+  "swiftformer.encoder.network.4.blocks.6.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.6.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -5.563284873962402,
+    "max": 3.7424135208129883,
+    "mean": -0.001447946415282786,
+    "std": 0.4466322660446167
+  },
+  "swiftformer.encoder.network.4.blocks.6.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.6.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -4.625356197357178,
+    "max": 3.440690755844116,
+    "mean": -0.7388288378715515,
+    "std": 0.7321071624755859
+  },
+  "swiftformer.encoder.network.4.blocks.6.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.6.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.851863861083984,
+    "max": 4.667436599731445,
+    "mean": 0.016920993104577065,
+    "std": 0.5984864830970764
+  },
+  "swiftformer.encoder.network.4.blocks.7.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.7.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.772161066532135,
+    "max": 0.49473416805267334,
+    "mean": -0.004833925515413284,
+    "std": 0.11401358991861343
+  },
+  "swiftformer.encoder.network.4.blocks.7.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.7.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.4339680671691895,
+    "max": 2.7853775024414062,
+    "mean": -0.024594981223344803,
+    "std": 0.5621313452720642
+  },
+  "swiftformer.encoder.network.4.blocks.7.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.7.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -6.120716571807861,
+    "max": 4.382943153381348,
+    "mean": -1.2820969820022583,
+    "std": 0.9277776479721069
+  },
+  "swiftformer.encoder.network.4.blocks.7.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.7.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.390348434448242,
+    "max": 3.7335541248321533,
+    "mean": -0.007820095866918564,
+    "std": 0.6022286415100098
+  },
+  "swiftformer.encoder.network.4.blocks.8.local_representation.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.4.blocks.8.local_representation.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -0.7368948459625244,
+    "max": 0.6901853680610657,
+    "mean": -0.0014300158945843577,
+    "std": 0.12014524638652802
+  },
+  "swiftformer.encoder.network.4.blocks.8.local_representation.norm": {
+    "name": "swiftformer.encoder.network.4.blocks.8.local_representation.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.858028888702393,
+    "max": 6.643866062164307,
+    "mean": -0.016384288668632507,
+    "std": 0.7123931646347046
+  },
+  "swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -11.332416534423828,
+    "max": 3.794116258621216,
+    "mean": -1.8376339673995972,
+    "std": 1.1373971700668335
+  },
+  "swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -2.3558349609375,
+    "max": 1.8920927047729492,
+    "mean": -0.03566800057888031,
+    "std": 0.42993783950805664
+  },
+  "swiftformer.encoder.network.4.blocks.8.attn.to_query": {
+    "name": "swiftformer.encoder.network.4.blocks.8.attn.to_query",
+    "type": "Linear",
+    "shape": [
+      1,
+      196,
+      168
+    ],
+    "min": -6.442944049835205,
+    "max": 5.869335651397705,
+    "mean": -0.07584775239229202,
+    "std": 0.7919294238090515
+  },
+  "swiftformer.encoder.network.4.blocks.8.attn.to_key": {
+    "name": "swiftformer.encoder.network.4.blocks.8.attn.to_key",
+    "type": "Linear",
+    "shape": [
+      1,
+      196,
+      168
+    ],
+    "min": -10.091644287109375,
+    "max": 11.308385848999023,
+    "mean": 0.037107646465301514,
+    "std": 0.9221649169921875
+  },
+  "swiftformer.encoder.network.4.blocks.8.attn.proj": {
+    "name": "swiftformer.encoder.network.4.blocks.8.attn.proj",
+    "type": "Linear",
+    "shape": [
+      1,
+      196,
+      168
+    ],
+    "min": -1.0709755420684814,
+    "max": 0.8833778500556946,
+    "mean": -0.0316106341779232,
+    "std": 0.22024236619472504
+  },
+  "swiftformer.encoder.network.4.blocks.8.attn.final": {
+    "name": "swiftformer.encoder.network.4.blocks.8.attn.final",
+    "type": "Linear",
+    "shape": [
+      1,
+      196,
+      168
+    ],
+    "min": -3.882432699203491,
+    "max": 3.605990409851074,
+    "mean": -0.01627974398434162,
+    "std": 0.6180472373962402
+  },
+  "swiftformer.encoder.network.4.blocks.8.linear.norm1": {
+    "name": "swiftformer.encoder.network.4.blocks.8.linear.norm1",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -4.788467884063721,
+    "max": 4.511319637298584,
+    "mean": 0.011920178309082985,
+    "std": 0.5924356579780579
+  },
+  "swiftformer.encoder.network.4.blocks.8.linear.fc1": {
+    "name": "swiftformer.encoder.network.4.blocks.8.linear.fc1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      672,
+      14,
+      14
+    ],
+    "min": -10.853800773620605,
+    "max": 4.565511703491211,
+    "mean": -2.2754085063934326,
+    "std": 1.2368457317352295
+  },
+  "swiftformer.encoder.network.4.blocks.8.linear.fc2": {
+    "name": "swiftformer.encoder.network.4.blocks.8.linear.fc2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      168,
+      14,
+      14
+    ],
+    "min": -3.261876106262207,
+    "max": 2.3103625774383545,
+    "mean": -0.013282932341098785,
+    "std": 0.3583918511867523
+  },
+  "swiftformer.encoder.network.5.proj": {
+    "name": "swiftformer.encoder.network.5.proj",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -6.075963973999023,
+    "max": 6.9979472160339355,
+    "mean": -0.04490451514720917,
+    "std": 1.6621719598770142
+  },
+  "swiftformer.encoder.network.5.norm": {
+    "name": "swiftformer.encoder.network.5.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.3261731266975403,
+    "max": 0.33463987708091736,
+    "mean": -0.0005320260534062982,
+    "std": 0.04953017458319664
+  },
+  "swiftformer.encoder.network.6.blocks.0.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.0.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.2988819181919098,
+    "max": 0.24249689280986786,
+    "mean": -0.0054899356327950954,
+    "std": 0.08350476622581482
+  },
+  "swiftformer.encoder.network.6.blocks.0.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.0.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.5403547286987305,
+    "max": 2.095104455947876,
+    "mean": -0.004591864533722401,
+    "std": 0.3942778706550598
+  },
+  "swiftformer.encoder.network.6.blocks.0.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.0.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -4.735712051391602,
+    "max": 2.258047103881836,
+    "mean": -1.0700088739395142,
+    "std": 0.7583562731742859
+  },
+  "swiftformer.encoder.network.6.blocks.0.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.0.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -3.9303159713745117,
+    "max": 4.956909656524658,
+    "mean": 0.005578676704317331,
+    "std": 0.5656080842018127
+  },
+  "swiftformer.encoder.network.6.blocks.1.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.1.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.27719593048095703,
+    "max": 0.37747305631637573,
+    "mean": -0.006329979281872511,
+    "std": 0.09289571642875671
+  },
+  "swiftformer.encoder.network.6.blocks.1.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.1.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -1.744616150856018,
+    "max": 1.4995886087417603,
+    "mean": 0.0015627455431967974,
+    "std": 0.3318309783935547
+  },
+  "swiftformer.encoder.network.6.blocks.1.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.1.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -3.7912726402282715,
+    "max": 2.126213788986206,
+    "mean": -0.9231430292129517,
+    "std": 0.6305739879608154
+  },
+  "swiftformer.encoder.network.6.blocks.1.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.1.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.4367048740386963,
+    "max": 2.288768768310547,
+    "mean": -0.008956730365753174,
+    "std": 0.445573627948761
+  },
+  "swiftformer.encoder.network.6.blocks.2.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.2.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.3378719985485077,
+    "max": 0.8015726804733276,
+    "mean": 0.0019020120380446315,
+    "std": 0.10613376647233963
+  },
+  "swiftformer.encoder.network.6.blocks.2.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.2.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.312824010848999,
+    "max": 1.780442476272583,
+    "mean": -0.015965744853019714,
+    "std": 0.33406955003738403
+  },
+  "swiftformer.encoder.network.6.blocks.2.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.2.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -4.0512895584106445,
+    "max": 1.6289387941360474,
+    "mean": -0.932020366191864,
+    "std": 0.6153610944747925
+  },
+  "swiftformer.encoder.network.6.blocks.2.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.2.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -1.9671992063522339,
+    "max": 3.5387320518493652,
+    "mean": 0.028315410017967224,
+    "std": 0.4473297894001007
+  },
+  "swiftformer.encoder.network.6.blocks.3.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.3.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.42140474915504456,
+    "max": 0.346005380153656,
+    "mean": -0.006081537809222937,
+    "std": 0.09394362568855286
+  },
+  "swiftformer.encoder.network.6.blocks.3.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.3.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.6500916481018066,
+    "max": 2.195195436477661,
+    "mean": 0.0029557596426457167,
+    "std": 0.35454878211021423
+  },
+  "swiftformer.encoder.network.6.blocks.3.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.3.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -4.119969844818115,
+    "max": 2.245741367340088,
+    "mean": -1.0672999620437622,
+    "std": 0.6430866122245789
+  },
+  "swiftformer.encoder.network.6.blocks.3.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.3.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.6009156703948975,
+    "max": 3.0303406715393066,
+    "mean": -0.003673052880913019,
+    "std": 0.47061315178871155
+  },
+  "swiftformer.encoder.network.6.blocks.4.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.4.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.8848909139633179,
+    "max": 0.6488673686981201,
+    "mean": 0.009335963986814022,
+    "std": 0.10041721910238266
+  },
+  "swiftformer.encoder.network.6.blocks.4.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.4.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -6.29161262512207,
+    "max": 4.752739429473877,
+    "mean": 0.019112732261419296,
+    "std": 0.6468705534934998
+  },
+  "swiftformer.encoder.network.6.blocks.4.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.4.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -9.419272422790527,
+    "max": 3.603736162185669,
+    "mean": -1.9592238664627075,
+    "std": 1.1721763610839844
+  },
+  "swiftformer.encoder.network.6.blocks.4.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.4.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.510195255279541,
+    "max": 2.5455033779144287,
+    "mean": -0.007585838437080383,
+    "std": 0.41896992921829224
+  },
+  "swiftformer.encoder.network.6.blocks.5.local_representation.depth_wise_conv": {
+    "name": "swiftformer.encoder.network.6.blocks.5.local_representation.depth_wise_conv",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -0.4327112138271332,
+    "max": 0.25613003969192505,
+    "mean": 0.003222220577299595,
+    "std": 0.055757179856300354
+  },
+  "swiftformer.encoder.network.6.blocks.5.local_representation.norm": {
+    "name": "swiftformer.encoder.network.6.blocks.5.local_representation.norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -4.834249019622803,
+    "max": 7.573338031768799,
+    "mean": 0.04937976598739624,
+    "std": 1.0584536790847778
+  },
+  "swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv1": {
+    "name": "swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -15.47123908996582,
+    "max": 10.74609661102295,
+    "mean": -3.592418670654297,
+    "std": 2.0693304538726807
+  },
+  "swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv2": {
+    "name": "swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -4.109842300415039,
+    "max": 3.8310413360595703,
+    "mean": -0.026875361800193787,
+    "std": 0.6070342659950256
+  },
+  "swiftformer.encoder.network.6.blocks.5.attn.to_query": {
+    "name": "swiftformer.encoder.network.6.blocks.5.attn.to_query",
+    "type": "Linear",
+    "shape": [
+      1,
+      49,
+      224
+    ],
+    "min": -10.646211624145508,
+    "max": 11.222270965576172,
+    "mean": 0.0807594358921051,
+    "std": 1.8511942625045776
+  },
+  "swiftformer.encoder.network.6.blocks.5.attn.to_key": {
+    "name": "swiftformer.encoder.network.6.blocks.5.attn.to_key",
+    "type": "Linear",
+    "shape": [
+      1,
+      49,
+      224
+    ],
+    "min": -7.853690147399902,
+    "max": 7.878024101257324,
+    "mean": 0.035303909331560135,
+    "std": 0.9603524208068848
+  },
+  "swiftformer.encoder.network.6.blocks.5.attn.proj": {
+    "name": "swiftformer.encoder.network.6.blocks.5.attn.proj",
+    "type": "Linear",
+    "shape": [
+      1,
+      49,
+      224
+    ],
+    "min": -0.6668108701705933,
+    "max": 0.5506395101547241,
+    "mean": -0.025040974840521812,
+    "std": 0.2121921181678772
+  },
+  "swiftformer.encoder.network.6.blocks.5.attn.final": {
+    "name": "swiftformer.encoder.network.6.blocks.5.attn.final",
+    "type": "Linear",
+    "shape": [
+      1,
+      49,
+      224
+    ],
+    "min": -3.2741782665252686,
+    "max": 6.452862739562988,
+    "mean": 0.1245560571551323,
+    "std": 0.8677960634231567
+  },
+  "swiftformer.encoder.network.6.blocks.5.linear.norm1": {
+    "name": "swiftformer.encoder.network.6.blocks.5.linear.norm1",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -8.853520393371582,
+    "max": 8.049514770507812,
+    "mean": 0.007035794667899609,
+    "std": 0.5048968195915222
+  },
+  "swiftformer.encoder.network.6.blocks.5.linear.fc1": {
+    "name": "swiftformer.encoder.network.6.blocks.5.linear.fc1",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      896,
+      7,
+      7
+    ],
+    "min": -6.603878021240234,
+    "max": 3.1689159870147705,
+    "mean": -0.9794624447822571,
+    "std": 0.8287439346313477
+  },
+  "swiftformer.encoder.network.6.blocks.5.linear.fc2": {
+    "name": "swiftformer.encoder.network.6.blocks.5.linear.fc2",
+    "type": "Conv2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -2.6938939094543457,
+    "max": 3.8686046600341797,
+    "mean": 0.01208824198693037,
+    "std": 0.4751012325286865
+  },
+  "norm": {
+    "name": "norm",
+    "type": "BatchNorm2d",
+    "shape": [
+      1,
+      224,
+      7,
+      7
+    ],
+    "min": -12.462286949157715,
+    "max": 16.875450134277344,
+    "mean": 0.008573870174586773,
+    "std": 2.2218024730682373
+  },
+  "head": {
+    "name": "head",
+    "type": "Linear",
+    "shape": [
+      1,
+      1000
+    ],
+    "min": -2.880967378616333,
+    "max": 8.790265083312988,
+    "mean": -0.060758769512176514,
+    "std": 0.9839262366294861
+  },
+  "dist_head": {
+    "name": "dist_head",
+    "type": "Linear",
+    "shape": [
+      1,
+      1000
+    ],
+    "min": -5.831795692443848,
+    "max": 13.879996299743652,
+    "mean": -0.13761946558952332,
+    "std": 1.9260140657424927
+  }
+}

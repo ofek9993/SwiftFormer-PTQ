@@ -1,0 +1,43 @@
+{
+  "model": "MBZUAI/swiftformer-s",
+  "method": "rtn",
+  "dataset": "imagenet_hf",
+  "nsamples": 1000,
+  "layers": "linear_pw",
+  "fp32_accuracy": 0.783,
+  "bitwidth_results": {
+    "4": {
+      "fp32_accuracy": 0.783,
+      "quant_accuracy": 0.734,
+      "accuracy_drop": 0.049000000000000044,
+      "logit_mae": 0.9746567010879517,
+      "logit_max_diff": 8.298409461975098,
+      "cosine_similarity": 0.6832815408706665,
+      "kl_divergence": 0.7311400175094604,
+      "top1_consistency": 0.8100000023841858,
+      "top5_consistency": 0.9449999928474426
+    },
+    "3": {
+      "fp32_accuracy": 0.783,
+      "quant_accuracy": 0.06,
+      "accuracy_drop": 0.7230000000000001,
+      "logit_mae": 2.1305694580078125,
+      "logit_max_diff": 19.06293487548828,
+      "cosine_similarity": 0.12985506653785706,
+      "kl_divergence": 6.40175724029541,
+      "top1_consistency": 0.07000000029802322,
+      "top5_consistency": 0.1459999978542328
+    },
+    "2": {
+      "fp32_accuracy": 0.783,
+      "quant_accuracy": 0.0,
+      "accuracy_drop": 0.783,
+      "logit_mae": 138.6542205810547,
+      "logit_max_diff": 8231.9189453125,
+      "cosine_similarity": -0.0333784744143486,
+      "kl_divergence": 12.194945335388184,
+      "top1_consistency": 0.0,
+      "top5_consistency": 0.004999999888241291
+    }
+  }
+}

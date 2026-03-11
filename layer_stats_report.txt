@@ -1,0 +1,114 @@
+
+SwiftFormer-S  —  Layer Quantization Coverage Report
+========================================================================================================================
+    Params   %Tot    linear    lin_pw       all  Type      Shape                       Name
+------------------------------------------------------------------------------------------------------------------------
+   338,688   5.6%         -         -    path_b  Conv3x3   [224, 168, 3, 3]            swiftformer.encoder.network.5.proj
+   224,000   3.7%    path_a    path_a    path_a  Linear    [1000, 224]                 head
+   224,000   3.7%    path_a    path_a    path_a  Linear    [1000, 224]                 dist_head
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.0.point_wise_conv1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.0.point_wise_conv2
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.1.point_wise_conv1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.1.point_wise_conv2
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.2.point_wise_conv1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.2.point_wise_conv2
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.3.point_wise_conv1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.3.point_wise_conv2
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.4.point_wise_conv1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.4.point_wise_conv2
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [896, 224, 1, 1]            swiftformer.encoder.network.6.blocks.5.linear.fc1
+   200,704   3.3%         -    path_a    path_a  PW-Conv   [224, 896, 1, 1]            swiftformer.encoder.network.6.blocks.5.linear.fc2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.0.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.0.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.1.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.1.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.2.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.2.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.3.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.3.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.4.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.4.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.5.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.5.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.6.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.6.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.7.point_wise_conv1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.7.point_wise_conv2
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [672, 168, 1, 1]            swiftformer.encoder.network.4.blocks.8.linear.fc1
+   112,896   1.9%         -    path_a    path_a  PW-Conv   [168, 672, 1, 1]            swiftformer.encoder.network.4.blocks.8.linear.fc2
+    96,768   1.6%         -         -    path_b  Conv3x3   [168, 64, 3, 3]             swiftformer.encoder.network.3.proj
+    50,176   0.8%         -    path_a    path_a  PW-Conv   [224, 224, 1, 1]            swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv1
+    50,176   0.8%         -    path_a    path_a  PW-Conv   [224, 224, 1, 1]            swiftformer.encoder.network.6.blocks.5.local_representation.point_wise_conv2
+    50,176   0.8%    path_a    path_a    path_a  Linear    [224, 224]                  swiftformer.encoder.network.6.blocks.5.attn.to_query
+    50,176   0.8%    path_a    path_a    path_a  Linear    [224, 224]                  swiftformer.encoder.network.6.blocks.5.attn.to_key
+    50,176   0.8%    path_a    path_a    path_a  Linear    [224, 224]                  swiftformer.encoder.network.6.blocks.5.attn.proj
+    50,176   0.8%    path_a    path_a    path_a  Linear    [224, 224]                  swiftformer.encoder.network.6.blocks.5.attn.final
+    28,224   0.5%         -    path_a    path_a  PW-Conv   [168, 168, 1, 1]            swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv1
+    28,224   0.5%         -    path_a    path_a  PW-Conv   [168, 168, 1, 1]            swiftformer.encoder.network.4.blocks.8.local_representation.point_wise_conv2
+    28,224   0.5%    path_a    path_a    path_a  Linear    [168, 168]                  swiftformer.encoder.network.4.blocks.8.attn.to_query
+    28,224   0.5%    path_a    path_a    path_a  Linear    [168, 168]                  swiftformer.encoder.network.4.blocks.8.attn.to_key
+    28,224   0.5%    path_a    path_a    path_a  Linear    [168, 168]                  swiftformer.encoder.network.4.blocks.8.attn.proj
+    28,224   0.5%    path_a    path_a    path_a  Linear    [168, 168]                  swiftformer.encoder.network.4.blocks.8.attn.final
+    27,648   0.5%         -         -    path_b  Conv3x3   [64, 48, 3, 3]              swiftformer.encoder.network.1.proj
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [256, 64, 1, 1]             swiftformer.encoder.network.2.blocks.0.point_wise_conv1
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [64, 256, 1, 1]             swiftformer.encoder.network.2.blocks.0.point_wise_conv2
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [256, 64, 1, 1]             swiftformer.encoder.network.2.blocks.1.point_wise_conv1
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [64, 256, 1, 1]             swiftformer.encoder.network.2.blocks.1.point_wise_conv2
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [256, 64, 1, 1]             swiftformer.encoder.network.2.blocks.2.linear.fc1
+    16,384   0.3%         -    path_a    path_a  PW-Conv   [64, 256, 1, 1]             swiftformer.encoder.network.2.blocks.2.linear.fc2
+    10,368   0.2%         -         -    path_b  Conv3x3   [48, 24, 3, 3]              swiftformer.patch_embed.patch_embedding.3
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [192, 48, 1, 1]             swiftformer.encoder.network.0.blocks.0.point_wise_conv1
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [48, 192, 1, 1]             swiftformer.encoder.network.0.blocks.0.point_wise_conv2
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [192, 48, 1, 1]             swiftformer.encoder.network.0.blocks.1.point_wise_conv1
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [48, 192, 1, 1]             swiftformer.encoder.network.0.blocks.1.point_wise_conv2
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [192, 48, 1, 1]             swiftformer.encoder.network.0.blocks.2.linear.fc1
+     9,216   0.2%         -    path_a    path_a  PW-Conv   [48, 192, 1, 1]             swiftformer.encoder.network.0.blocks.2.linear.fc2
+     4,096   0.1%         -    path_a    path_a  PW-Conv   [64, 64, 1, 1]              swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv1
+     4,096   0.1%         -    path_a    path_a  PW-Conv   [64, 64, 1, 1]              swiftformer.encoder.network.2.blocks.2.local_representation.point_wise_conv2
+     4,096   0.1%    path_a    path_a    path_a  Linear    [64, 64]                    swiftformer.encoder.network.2.blocks.2.attn.to_query
+     4,096   0.1%    path_a    path_a    path_a  Linear    [64, 64]                    swiftformer.encoder.network.2.blocks.2.attn.to_key
+     4,096   0.1%    path_a    path_a    path_a  Linear    [64, 64]                    swiftformer.encoder.network.2.blocks.2.attn.proj
+     4,096   0.1%    path_a    path_a    path_a  Linear    [64, 64]                    swiftformer.encoder.network.2.blocks.2.attn.final
+     2,304   0.0%         -    path_a    path_a  PW-Conv   [48, 48, 1, 1]              swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv1
+     2,304   0.0%         -    path_a    path_a  PW-Conv   [48, 48, 1, 1]              swiftformer.encoder.network.0.blocks.2.local_representation.point_wise_conv2
+     2,304   0.0%    path_a    path_a    path_a  Linear    [48, 48]                    swiftformer.encoder.network.0.blocks.2.attn.to_query
+     2,304   0.0%    path_a    path_a    path_a  Linear    [48, 48]                    swiftformer.encoder.network.0.blocks.2.attn.to_key
+     2,304   0.0%    path_a    path_a    path_a  Linear    [48, 48]                    swiftformer.encoder.network.0.blocks.2.attn.proj
+     2,304   0.0%    path_a    path_a    path_a  Linear    [48, 48]                    swiftformer.encoder.network.0.blocks.2.attn.final
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.0.depth_wise_conv
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.1.depth_wise_conv
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.2.depth_wise_conv
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.3.depth_wise_conv
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.4.depth_wise_conv
+     2,016   0.0%         -         -    path_b  DW-Conv   [224, 1, 3, 3]              swiftformer.encoder.network.6.blocks.5.local_representation.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.0.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.1.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.2.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.3.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.4.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.5.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.6.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.7.depth_wise_conv
+     1,512   0.0%         -         -    path_b  DW-Conv   [168, 1, 3, 3]              swiftformer.encoder.network.4.blocks.8.local_representation.depth_wise_conv
+       648   0.0%         -         -    path_b  Conv3x3   [24, 3, 3, 3]               swiftformer.patch_embed.patch_embedding.0
+       576   0.0%         -         -    path_b  DW-Conv   [64, 1, 3, 3]               swiftformer.encoder.network.2.blocks.0.depth_wise_conv
+       576   0.0%         -         -    path_b  DW-Conv   [64, 1, 3, 3]               swiftformer.encoder.network.2.blocks.1.depth_wise_conv
+       576   0.0%         -         -    path_b  DW-Conv   [64, 1, 3, 3]               swiftformer.encoder.network.2.blocks.2.local_representation.depth_wise_conv
+       432   0.0%         -         -    path_b  DW-Conv   [48, 1, 3, 3]               swiftformer.encoder.network.0.blocks.0.depth_wise_conv
+       432   0.0%         -         -    path_b  DW-Conv   [48, 1, 3, 3]               swiftformer.encoder.network.0.blocks.1.depth_wise_conv
+       432   0.0%         -         -    path_b  DW-Conv   [48, 1, 3, 3]               swiftformer.encoder.network.0.blocks.2.local_representation.depth_wise_conv
+
+Legend:
+  path_a = rotation (butterfly) + qfn_b (RMS scaling)  [Linear, 1x1 PW-Conv]
+  path_b = no rotation + qfn_a (min-max per-channel)    [DW-Conv, 3x3 Conv]
+  -      = skipped / kept in FP32 for this mode
+
+========================================================================================================================
+SUMMARY — Parameters quantized per --layers mode
+--------------------------------------------------
+  --layers linear        quantized:   787,200  ( 13.0%)   fp32: 5,266,624  ( 87.0%)
+  --layers linear_pw     quantized: 5,550,976  ( 91.7%)   fp32:   502,848  (  8.3%)
+  --layers all           quantized: 6,053,824  (100.0%)   fp32:         0  (  0.0%)
+
+  Total weight params: 6,053,824
+========================================================================================================================
