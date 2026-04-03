@@ -94,8 +94,8 @@ FP32 weights  W  [out × in]
       ▼
   [2] Butterfly Rotation
       W_rot = U @ W @ Vᵀ
-      U and V are random orthogonal matrices generated via a Kronecker product
-      of two smaller orthogonal matrices:  U = U_L ⊗ U_R
+      U and V are random orthogonal matrices constructed via a Kronecker product
+      of two smaller matrices:  U = U_L ⊗ U_R
       This spreads weight energy uniformly across all coordinates,
       making the distribution approximately Gaussian — ideal for quantization.
       │
@@ -118,8 +118,43 @@ FP32 weights  W  [out × in]
 
 **Hessian calibration**: 128 images from ImageNet training split are streamed through the model using forward hooks. Each hook accumulates `H += x @ xᵀ` for the input activations at that layer.
 
-**Why butterfly rotation, not Hadamard?**  
-Hadamard rotation (zero memory, O(n log n)) requires the dimension to be `K × 2^m` for specific K values. SwiftFormer's channel dimensions (48, 64, 168, 224, 672…) do not satisfy this constraint for most layers. The Kronecker butterfly construction works for any dimension by factoring `n = p × q` and storing only two matrices of size p² + q² ≈ 2n floats.
+### What does "Hessian diagonal" actually tell us?
+
+The Hessian `H` here is the second-order sensitivity of the quantization loss to each weight. Its diagonal entry `H_jj` is large when the j-th input channel frequently carries high-magnitude activations — meaning rounding errors in that column cost more in the final output. It is estimated cheaply: run 128 real images through the model and average `xᵀx` at each layer's input.
+
+### Rescaling vs Rotation — what is the difference?
+
+Both steps try to reduce quantization error, but they work on completely different things.
+
+**Diagonal rescaling** only adjusts the *amplitude* of each column — it multiplies every weight in column j by a single scalar. Values stay in their original positions; no mixing happens:
+
+```
+Before rescaling:   W = [ 0.01  8.50  0.02 ]
+                        [ 0.01  8.60  0.03 ]    ← column 1 is a huge outlier
+
+After rescaling:    W = [ 0.10  0.85  0.09 ]
+                        [ 0.10  0.86  0.12 ]    ← columns balanced, no mixing
+```
+
+The scale factors come from the Hessian: columns that are *both* large in weight magnitude *and* frequently activated get shrunk the most, because they contribute most to quantization error.
+
+**Butterfly rotation** then *mixes* every value with every other value via a matrix multiply. The goal is to destroy the outlier structure entirely — after rotation, no single coordinate dominates:
+
+```
+Before rotation (after rescaling):
+  w = [ 0.10,  0.85,  0.09,  0.86, ... ]   ← one coordinate still large
+
+After W_rot = U @ W @ Vᵀ:
+  w = [ 0.42,  0.39,  0.41,  0.38, ... ]   ← energy spread evenly
+```
+
+A uniform distribution is much easier to quantize — the quantization grid fits the actual range, so rounding errors are small everywhere instead of large at outlier coordinates.
+
+**Summary**: Rescaling says "make important columns proportionally smaller." Rotation says "mix everything so there are no special columns left." They are complementary: rescaling first removes the amplitude imbalance, then rotation removes the positional structure.
+
+### Why butterfly rotation and not Hadamard?
+
+Hadamard rotation has zero memory overhead and O(n log n) compute, but it only works when the dimension is `K × 2^m` for a small set of K values. SwiftFormer's channel dimensions (48, 64, 168, 224, 672) do not satisfy this for most layers. The Kronecker butterfly construction works for any dimension by factoring `n = p × q` and storing two matrices of total size p² + q² ≈ 2n parameters.
 
 ---
 
@@ -135,7 +170,6 @@ The original SwiftFormer repository contains `main.py` (a distributed training s
 | `quip/gptq.py` | `GPTQ` class: Hessian-guided column-by-column quantization with Cholesky-inverted Hessian and numerical damping |
 | `quip/near.py` | `Nearest` class: simple RTN quantization |
 | `quip/quant.py` | `Quantizer`: min-max (`qfn_a`) and RMS symmetric (`qfn_b`) scale finding; bitwise fault injection masks (`stuck_at_0`, `stuck_at_1`) for hardware fault simulation |
-| `quip/hadamard_rotation.py` | Hadamard and butterfly rotation matrix generation; `rand_ortho_hadamard()` raises `ValueError` for dimensions incompatible with Hadamard (used to confirm butterfly is required) |
 | `run_experiments.sh` | Bash script running all 5 ablation experiments across both layer scopes and 3 bit-widths |
 
 **Key modification to QuIP**: The original QuIP code targets LLM `nn.Linear` layers only. We extended `QuantMethod.preproc()` and `postproc()` in `quip/method.py` to handle `nn.Conv2d` with 1×1 kernels — weights are reshaped from `[out, in, 1, 1]` to `[out, in]` before the rotation/quantization pipeline, then reshaped back.
@@ -323,8 +357,7 @@ SwiftFormer-PTQ/
 │   ├── method.py               # QuantMethod base: preproc (rescale + rotate), postproc (un-rotate)
 │   ├── gptq.py                 # GPTQ: Cholesky-inverted Hessian, column-by-column compensation
 │   ├── near.py                 # Nearest: RTN quantization wrapper
-│   ├── quant.py                # Quantizer: qfn_a (min-max), qfn_b (RMS), fault injection masks
-│   └── hadamard_rotation.py    # Butterfly and Hadamard rotation matrix generation
+│   └── quant.py                # Quantizer: qfn_a (min-max), qfn_b (RMS), fault injection masks
 ├── swiftformer_ptq.py          # Main PTQ pipeline (added — see above)
 ├── run_experiments.sh          # 5-experiment ablation script (added)
 ├── main.py                     # Original SwiftFormer training/eval entry point (unchanged)
