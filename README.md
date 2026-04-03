@@ -1,155 +1,347 @@
-# SwiftFormer-PTQ: Post-Training Quantization of SwiftFormer
+# SwiftFormer-PTQ: Post-Training Quantization with QuIP
 
-Post-Training Quantization (PTQ) study on [SwiftFormer-S](https://github.com/Amshaker/SwiftFormer) (ICCV 2023), a mobile vision transformer with efficient additive attention.
+Post-Training Quantization (PTQ) research on [SwiftFormer-S](https://github.com/Amshaker/SwiftFormer) (Shaker et al., ICCV 2023), a mobile vision transformer with efficient additive attention. We apply **QuIP** (incoherence processing with butterfly rotation) and **GPTQ** (sequential column-wise error compensation) to quantize the model's linear weights to 4-bit and 3-bit INT, evaluated on the full ImageNet-1k validation set (50K images).
 
-We apply **QuIP** (incoherence processing with butterfly rotation) and **GPTQ** (sequential column compensation) to quantize 91.7% of the model's weights down to 4-bit and 3-bit, with minimal accuracy loss on ImageNet-1k.
+> Based on the original [SwiftFormer](https://github.com/Amshaker/SwiftFormer) by Shaker et al. and [QuIP](https://github.com/jerry-chee/QuIP) by Chee et al.
 
-> Based on the original SwiftFormer by Shaker et al. and QuIP by Chee et al.
+---
 
 ## Key Results
 
-| Method | Bits | Top-1 Acc | Drop from FP32 | Cosine Sim |
-|--------|------|-----------|-----------------|------------|
-| FP32 (baseline) | 32 | 78.2% | -- | 1.000 |
-| RTN (naive rounding) | 4 | 73.4% | -4.9% | 0.683 |
-| GPTQ + Rotation | 4 | **76.9%** | **-1.3%** | **0.965** |
-| RTN | 3 | 6.0% | -72.3% | 0.130 |
-| GPTQ + Rotation | 3 | **74.7%** | **-3.6%** | **0.878** |
+FP32 baseline: **78.59%** Top-1 accuracy on ImageNet-1k (50K val).
 
-4-bit quantization with the full pipeline achieves **4x weight compression** with only 1.3% accuracy drop.
+### Scope: `linear_pw` — nn.Linear + 1×1 PW-Conv (92% of params)
+
+| Method | Bits | Top-1 Acc | Drop | Cosine Sim |
+|--------|------|-----------|------|------------|
+| FP32 baseline | 32 | 78.59% | — | 1.000 |
+| RTN (no calibration) | 4 | 70.13% | -8.46% | 0.681 |
+| QuIP-RTN (rot + rescale) | 4 | 73.44% | -5.16% | 0.844 |
+| GPTQ, no rotation | 4 | 76.86% | -1.73% | 0.946 |
+| **GPTQ + Rotation** | **4** | **77.48%** | **-1.11%** | **0.965** |
+| RTN data-free | 4 | 73.51% | -5.08% | 0.826 |
+| RTN (no calibration) | 3 | 6.14% | -72.45% | 0.132 |
+| QuIP-RTN (rot + rescale) | 3 | 50.88% | -27.71% | 0.578 |
+| GPTQ, no rotation | 3 | 66.30% | -12.29% | 0.736 |
+| **GPTQ + Rotation** | **3** | **74.21%** | **-4.38%** | **0.877** |
+| RTN data-free | 3 | 55.72% | -22.87% | 0.581 |
+
+### Scope: `linear` — nn.Linear only (13% of params, attention + head)
+
+| Method | Bits | Top-1 Acc | Drop | Cosine Sim |
+|--------|------|-----------|------|------------|
+| FP32 baseline | 32 | 78.59% | — | 1.000 |
+| RTN | 4 | 76.63% | -1.96% | 0.795 |
+| **GPTQ + Rotation** | **4** | **78.47%** | **-0.12%** | **0.991** |
+| RTN | 3 | 65.16% | -13.44% | 0.474 |
+| **GPTQ + Rotation** | **3** | **78.11%** | **-0.49%** | **0.969** |
+| **GPTQ + Rotation** | **2** | **74.85%** | **-3.74%** | **0.827** |
+
+**Key takeaway:** Full pipeline (GPTQ + Rotation) on `linear_pw` scope achieves **4× weight compression** at 4-bit with only 1.1% accuracy drop. Restricting to `linear` only reaches near-lossless 4-bit (0.12% drop) and surprisingly robust 2-bit (3.74% drop).
+
+---
 
 ## Architecture
 
-SwiftFormer-S is a 4-stage hybrid CNN-Transformer with 6.1M parameters:
+SwiftFormer-S is a 4-stage hierarchical hybrid CNN-Transformer with 6.1M parameters. It extends EfficientFormer by replacing average pooling with an efficient additive attention mechanism.
+
+### Stage Structure
+
+Each of the 4 stages applies:
+- Several **ConvEncoder** blocks — depthwise 3×3 convolution for local spatial feature extraction, followed by pointwise 1×1 convolutions for channel mixing, with BatchNorm and GELU
+- One or more **SwiftFormerEncoder** blocks at the end of each stage — containing a Local Representation module, the Efficient Additive Attention layer, and an MLP built from 1×1 PW-Conv
+
+### Efficient Additive Attention
+
+The core innovation is replacing standard self-attention (O(N²) complexity) with an O(N) additive formulation:
 
 ```
-[224x224 image] → Stem (3x3 Conv) → Stage 1-4 (ConvEncoder + SwiftFormerEncoder) → Head → 1000 classes
+α_i  = Q_i · w_a / √d            # scalar attention score per token
+q    = Σ α_i · Q_i               # global query aggregation
+A_i  = K_i · q (element-wise)    # context without explicit key-query matmul
+out  = Q̂_i + T(A_i)              # residual combination
 ```
 
-Each stage uses:
-- **ConvEncoder** blocks: DW-Conv (3x3 spatial scan) → PW-Conv (1x1 channel mixing)
-- **SwiftFormerEncoder** (last block): Local representation → Efficient Additive Attention (nn.Linear) → MLP (PW-Conv)
+`w_a` is a learnable parameter shared across tokens. `Q̂` is a local projection of Q via depth-wise conv. This eliminates the quadratic key-query product that dominates standard attention.
 
-We quantize **nn.Linear** (attention projections + classification heads) and **1x1 PW-Conv** (MLP channel mixing layers), covering 91.7% of total parameters. DW-Conv and 3x3 Conv are left in FP32 (only 8.3% of params, not worth the quantization noise).
+### Which Layers We Quantize
+
+| Layer type | Where | Quantizable? | Reason |
+|------------|-------|--------------|--------|
+| `nn.Linear` | Attention projections, classification head | Yes (`linear` scope) | Standard matrix multiply — rotation valid |
+| 1×1 `Conv2d` (PW-Conv) | ConvEncoder and MLP | Yes (`linear_pw` scope) | Mathematically equivalent to Linear — rotation valid |
+| Depthwise 3×3 `Conv2d` | ConvEncoder | No | Spatial kernel — rotation would mix spatial positions |
+| Stem 3×3 `Conv2d` | Input downsampling | No | Same reason |
+
+The `classify_layer()` function in `swiftformer_ptq.py` determines this automatically by checking kernel size and whether the conv is depthwise (groups == in_channels).
+
+---
 
 ## Quantization Pipeline
 
-For each quantizable layer, the pipeline is:
+For each quantizable layer the following steps are applied offline:
 
 ```
-FP32 weight W
-    ↓
-[Rescale] balance column magnitudes using Hessian diagonal
-    ↓
-[Rotate] W_rot = U @ W @ V^T  (butterfly rotation → spreads outliers uniformly)
-    ↓
-[Quantize] RTN (round independently) or GPTQ (round column-by-column, compensate errors)
-    ↓
-[Un-rotate] W_final = U^T @ W_quant @ V  (restore original weight space)
-    ↓
-Quantized weight stored back in layer
+FP32 weights  W  [out × in]
+      │
+      ▼
+  [1] Diagonal Rescaling
+      Scale each column j of W by  s_j = ⁴√(H_jj / diag(WᵀW)_j)
+      where H = (1/N) Σ xᵢxᵢᵀ  is the Hessian estimated from calibration data.
+      This balances weight magnitude against input activation importance,
+      making outliers proportionally smaller before rotation.
+      │
+      ▼
+  [2] Butterfly Rotation
+      W_rot = U @ W @ Vᵀ
+      U and V are random orthogonal matrices generated via a Kronecker product
+      of two smaller orthogonal matrices:  U = U_L ⊗ U_R
+      This spreads weight energy uniformly across all coordinates,
+      making the distribution approximately Gaussian — ideal for quantization.
+      │
+      ▼
+  [3] Quantization
+      RTN: round each weight independently to nearest integer
+      GPTQ: quantize column-by-column, using the Cholesky-inverted Hessian
+            to propagate rounding error to remaining unquantized columns
+      Quantizer: qfn_b (RMS-based scale = 2.4 × √mean(w²)) after rotation,
+                 qfn_a (min-max) for non-rotated layers
+      │
+      ▼
+  [4] Un-rotate (offline, experimental mode)
+      W_final = Uᵀ @ W_quant @ V
+      Restores original weight space so the quantized layer can be
+      dropped in as a replacement with no changes to the model graph.
+      In real deployment you would store rotated INT4 weights + U,V factors
+      and un-rotate at inference time (O(n√n) overhead per layer).
 ```
 
-The Hessian H per layer is estimated from 128 calibration images via forward hooks.
+**Hessian calibration**: 128 images from ImageNet training split are streamed through the model using forward hooks. Each hook accumulates `H += x @ xᵀ` for the input activations at that layer.
 
-See [quantization_report.pdf](quantization_report.pdf) for the full technical report with code snippets and analysis.
+**Why butterfly rotation, not Hadamard?**  
+Hadamard rotation (zero memory, O(n log n)) requires the dimension to be `K × 2^m` for specific K values. SwiftFormer's channel dimensions (48, 64, 168, 224, 672…) do not satisfy this constraint for most layers. The Kronecker butterfly construction works for any dimension by factoring `n = p × q` and storing only two matrices of size p² + q² ≈ 2n floats.
 
+---
 
-### Manual
+## What This Work Adds
+
+The original SwiftFormer repository contains `main.py` (a distributed training script using DDP, Slurm, and timm) and the `models/` and `util/` packages. Everything below was added for this PTQ study:
+
+| File | Purpose |
+|------|---------|
+| `swiftformer_ptq.py` | Full PTQ pipeline: HuggingFace model loading, streaming ImageNet eval, Hessian collection with forward hooks, per-layer quantization loop, multi-bitwidth evaluation, JSON result export |
+| `quip/__init__.py` | Package exports for quantization modules |
+| `quip/method.py` | `QuantMethod` base class: `preproc()` applies rescaling + butterfly rotation; `postproc()` un-rotates; supports Conv2d by flattening [out,in,1,1]→[out,in] |
+| `quip/gptq.py` | `GPTQ` class: Hessian-guided column-by-column quantization with Cholesky-inverted Hessian and numerical damping |
+| `quip/near.py` | `Nearest` class: simple RTN quantization |
+| `quip/quant.py` | `Quantizer`: min-max (`qfn_a`) and RMS symmetric (`qfn_b`) scale finding; bitwise fault injection masks (`stuck_at_0`, `stuck_at_1`) for hardware fault simulation |
+| `quip/hadamard_rotation.py` | Hadamard and butterfly rotation matrix generation; `rand_ortho_hadamard()` raises `ValueError` for dimensions incompatible with Hadamard (used to confirm butterfly is required) |
+| `run_experiments.sh` | Bash script running all 5 ablation experiments across both layer scopes and 3 bit-widths |
+
+**Key modification to QuIP**: The original QuIP code targets LLM `nn.Linear` layers only. We extended `QuantMethod.preproc()` and `postproc()` in `quip/method.py` to handle `nn.Conv2d` with 1×1 kernels — weights are reshaped from `[out, in, 1, 1]` to `[out, in]` before the rotation/quantization pipeline, then reshaped back.
+
+---
+
+## Code Walkthrough
+
+### Entry point: `swiftformer_ptq.py`
+
+`main()` runs the following sequence:
+
+**Step 1 — Load model**
+```python
+model = AutoModelForImageClassification.from_pretrained("MBZUAI/swiftformer-s")
+processor = AutoFeatureExtractor.from_pretrained("MBZUAI/swiftformer-s")
+```
+Uses HuggingFace Transformers to load the pretrained SwiftFormer-S checkpoint directly. No local weights needed.
+
+**Step 2 — Stream ImageNet**
+```python
+dataset = load_dataset("ILSVRC/imagenet-1k", split="validation", streaming=True)
+```
+Streaming mode avoids downloading the full 150GB dataset. Evaluation runs over the full 50K validation images.
+
+**Step 3 — FP32 baseline**
+Evaluates the unquantized model to get the reference accuracy.
+
+**Step 4 — Per-bitwidth quantization loop**
+For each requested bit-width:
+1. Deep-copies the FP32 model (`copy.deepcopy`)
+2. Calls `collect_hessians()` — registers forward hooks on all quantizable layers, runs 128 calibration images, accumulates `H = xᵀx`
+3. Calls `quantize_model()` — iterates over quantizable layers, calls `_quantize_one_layer()` on each
+4. Evaluates the quantized model on the full validation set
+
+**Step 5 — `_quantize_one_layer()`**
+```
+collect_hessians() → method.preproc() → gptq.fasterquant() → method.postproc()
+```
+- `preproc()`: rescale columns, apply butterfly rotation `W_rot = U @ W @ Vᵀ`
+- `fasterquant()`: GPTQ or RTN depending on `--gptq` flag
+- `postproc()`: un-rotate `W = Uᵀ @ W_quant @ V`, restore original shape for Conv2d
+
+**Step 6 — Save results**
+Per-bitwidth metrics (Top-1, cosine similarity, KL divergence, MAE, top5 consistency) are written to a JSON file.
+
+### Layer classification: `classify_layer()` (line 302)
+
+```python
+def classify_layer(name, module):
+    if isinstance(module, nn.Linear):
+        return "quantize"                       # always quantize Linear
+    if isinstance(module, nn.Conv2d):
+        if module.kernel_size == (1, 1) and module.groups == 1:
+            return "quantize"                   # PW-Conv: equivalent to Linear
+        return "skip"                           # DW-Conv or spatial kernel
+    return "skip"
+```
+
+The `--layers` argument controls scope:
+- `linear` — only `nn.Linear` layers
+- `linear_pw` — `nn.Linear` + 1×1 pointwise `Conv2d`
+- `all` — all Conv2d (not recommended; DW-Conv rotation is geometrically incorrect)
+
+### Hessian collection: `collect_hessians()` (line 363)
+
+Registers a forward hook on each quantizable layer. Each hook captures the input tensor `x` and accumulates:
+```python
+H += x.reshape(-1, x.shape[-1]).T @ x.reshape(-1, x.shape[-1])
+```
+After 128 batches the hook is removed and `H /= nsamples`. For Conv2d layers with 1×1 kernels, input is squeezed from `[B, C, 1, 1]` to `[B, C]` before accumulation.
+
+---
+
+## Setup
+
+### Requirements
 
 ```bash
 conda create --name=swiftformer python=3.9
 conda activate swiftformer
 pip install torch torchvision
 pip install timm==0.5.4
-pip install transformers datasets pillow einops scipy reportlab
+pip install transformers datasets pillow einops scipy
 ```
 
 ### HuggingFace Token
 
-You need access to ImageNet-1k on HuggingFace. Request access at [ILSVRC/imagenet-1k](https://huggingface.co/datasets/ILSVRC/imagenet-1k), then:
+ImageNet-1k on HuggingFace requires access approval. Request it at [ILSVRC/imagenet-1k](https://huggingface.co/datasets/ILSVRC/imagenet-1k), then set:
 
 ```bash
 export HF_TOKEN=your_token_here
+# or pass --hf_token your_token_here on the CLI
 ```
+
+---
 
 ## Running Experiments
 
-### Full ablation (all 4 methods)
+### Full ablation
 
 ```bash
-# Run inside Docker:
-docker exec swiftformer_dev bash /workspace/run_experiments.sh
+bash run_experiments.sh
 ```
 
-This runs 4 experiments sequentially:
+This runs 5 experiments × 2 layer scopes × 3 bit-widths = 30 configurations:
 
-1. **RTN baseline** — naive round-to-nearest, no calibration
-2. **QuIP RTN** — butterfly rotation + rescaling + Hessian calibration, RTN quantizer
-3. **GPTQ no-rotation** — GPTQ error compensation, rescaling, no rotation
-4. **GPTQ + Rotation** — full pipeline (rotation + GPTQ + calibration)
+| Experiment | Method | Rotation | Calibration | GPTQ |
+|-----------|--------|----------|-------------|------|
+| RTN baseline | `rtn` | No | No | No |
+| QuIP-RTN | `quip` | Yes | Yes (128) | No |
+| GPTQ no-rotation | `quip` | No | Yes (128) | Yes |
+| GPTQ + Rotation | `quip` | Yes | Yes (128) | Yes |
+| RTN data-free | `quip` | Yes | No | No |
 
-Each experiment tests 4-bit, 3-bit, and 2-bit quantization.
+### Single run
 
-
+```bash
+python swiftformer_ptq.py \
+  --method quip \
+  --layers linear_pw \
+  --wbits 4 3 \
+  --gptq \
+  --calib \
+  --nsamples_calib 128 \
+  --rescale \
+  --nsamples 49872 \
+  --seed 42 \
+  --output_dir results/linear_pw
+```
 
 ### Key arguments
 
 | Argument | Description |
 |----------|-------------|
-| `--method rtn/quip` | RTN = naive baseline, QuIP = rotation + Hessian pipeline |
-| `--wbits 4 3 2` | Bit widths to test |
-| `--layers linear_pw` | Quantize nn.Linear + 1x1 PW-Conv (91.7% of params) |
-| `--gptq` | Enable GPTQ error compensation (instead of RTN) |
-| `--calib` | Enable Hessian calibration with forward hooks |
+| `--method rtn/quip` | `rtn`: naive round-to-nearest; `quip`: enables rotation + Hessian pipeline |
+| `--layers linear/linear_pw/all` | Which layer types to quantize |
+| `--wbits 4 3 2` | Bit-widths to evaluate (space-separated, runs each in sequence) |
+| `--gptq` | Use GPTQ error compensation instead of RTN within the QuIP pipeline |
+| `--calib` | Collect Hessians from calibration data (required for rescaling and GPTQ) |
 | `--nsamples_calib 128` | Number of calibration images |
-| `--rescale` | Enable diagonal rescaling using Hessian |
-| `--no_rot` | Disable butterfly rotation (for ablation) |
+| `--rescale` | Apply diagonal rescaling using Hessian diagonal |
+| `--no_rot` | Skip butterfly rotation (for ablation — rescale only) |
+| `--nsamples N` | Number of evaluation images (use 49872 for full 50K val) |
 | `--seed 42` | Random seed for reproducibility |
-| `--nsamples 872` | Number of evaluation images |
+| `--output_dir PATH` | Directory to write result JSON files |
 
+### Output format
 
+Each run produces a JSON file, e.g. `eval_results_in1khf_quip_linearpw_gptq_calib128_rescale_n49872.json`:
+
+```json
+{
+  "model": "MBZUAI/swiftformer-s",
+  "method": "quip",
+  "layers": "linear_pw",
+  "fp32_accuracy": 0.78594,
+  "bitwidth_results": {
+    "4": {
+      "quant_accuracy": 0.7748,
+      "accuracy_drop": 0.0111,
+      "cosine_similarity": 0.965,
+      "kl_divergence": 0.123,
+      "logit_mae": 0.234,
+      "top1_consistency": 0.956,
+      "top5_consistency": 0.991
+    }
+  }
+}
 ```
+
+A matching `_layers.json` file contains the same metrics broken down per layer.
+
+---
 
 ## File Structure
 
 ```
 SwiftFormer-PTQ/
 ├── models/
-│   └── swiftformer.py          # Model architecture (original)
-├── swiftformer_eval_pipeline.py # Main entry point: load model, calibrate, quantize, evaluate
-├── swiftformer_quip_ptq.py     # QuIP PTQ: layer classification, Hessian collection, quantization loop
-├── method.py                   # QuantMethod base: preproc (rescale, rotation), postproc (un-rotate)
-├── gptq.py                     # GPTQ: sequential column compensation using Cholesky-inverted Hessian
-├── quant.py                    # Quantizer: qfn_a (min-max), qfn_b (RMS), decay mask support
-├── near.py                     # Nearest (RTN) quantization method
-├── hadamard_rotation.py        # Butterfly and Hadamard rotation matrix generation
-├── run_experiments.sh          # Shell script to run all 4 ablation experiments
-├── generate_report.py          # Generates quantization_report.pdf
-├── quantization_report.pdf     # Full technical report (14 pages)
-├── eval_results_*.json         # Experiment results (accuracy, cosine sim, KL div, etc.)
-├── Dockerfile                  # Docker build configuration
-├── main.py                     # Original SwiftFormer training/eval entry point
-├── util/                       # Original utilities (engine, losses, datasets, samplers)
-└── images/                     # Architecture diagrams from original repo
+│   └── swiftformer.py          # Original SwiftFormer model architecture (unchanged)
+├── util/                       # Original training utilities (engine, losses, datasets, samplers)
+├── quip/
+│   ├── __init__.py             # Exports: Quantizer, QuantMethod, Nearest, GPTQ
+│   ├── method.py               # QuantMethod base: preproc (rescale + rotate), postproc (un-rotate)
+│   ├── gptq.py                 # GPTQ: Cholesky-inverted Hessian, column-by-column compensation
+│   ├── near.py                 # Nearest: RTN quantization wrapper
+│   ├── quant.py                # Quantizer: qfn_a (min-max), qfn_b (RMS), fault injection masks
+│   └── hadamard_rotation.py    # Butterfly and Hadamard rotation matrix generation
+├── swiftformer_ptq.py          # Main PTQ pipeline (added — see above)
+├── run_experiments.sh          # 5-experiment ablation script (added)
+├── main.py                     # Original SwiftFormer training/eval entry point (unchanged)
+├── CLAUDE.md                   # Codebase notes for Claude Code
+└── README.md                   # This file
 ```
 
-## Results Files
+Results are written to `results/linear/` and `results/linear_pw/` (gitignored).
 
-| File | Method |
-|------|--------|
-| `eval_results_in1khf_rtn_linearpw_n1000.json` | RTN baseline |
-| `eval_results_in1khf_quip_linearpw_rtn_calib128_rescale_n872.json` | Rotation + RTN |
-| `eval_results_in1khf_quip_linearpw_gptq_norot_calib128_rescale_n872.json` | GPTQ, no rotation |
-| `eval_results_in1khf_quip_linearpw_gptq_calib128_rescale_n872.json` | GPTQ + Rotation (full) |
-| Files ending in `_layers.json` | Per-layer detailed statistics |
+---
 
 ## References
 
 - **SwiftFormer**: Shaker et al., "Efficient Additive Attention for Transformer-based Real-time Mobile Vision Applications", ICCV 2023. [Paper](https://openaccess.thecvf.com/content/ICCV2023/papers/Shaker_SwiftFormer_Efficient_Additive_Attention_for_Transformer-based_Real-time_Mobile_Vision_Applications_ICCV_2023_paper.pdf) | [Code](https://github.com/Amshaker/SwiftFormer)
-- **QuIP**: Chee et al., "QuIP: 2-Bit Quantization of Large Language Models With Guarantees", NeurIPS 2023. [Paper](https://arxiv.org/abs/2307.13304)
+- **QuIP**: Chee et al., "QuIP: 2-Bit Quantization of Large Language Models With Guarantees", NeurIPS 2023. [Paper](https://arxiv.org/abs/2307.13304) | [Code](https://github.com/jerry-chee/QuIP)
 - **GPTQ**: Frantar et al., "GPTQ: Accurate Post-Training Quantization for Generative Pre-Trained Transformers", ICLR 2023. [Paper](https://arxiv.org/abs/2210.17323)
 
 ## Acknowledgements
 
-Based on the [SwiftFormer](https://github.com/Amshaker/SwiftFormer) repository by MBZUAI. Quantization methods adapted from the [QuIP](https://github.com/jerry-chee/QuIP) repository.
+Built on the [SwiftFormer](https://github.com/Amshaker/SwiftFormer) repository (MBZUAI). Quantization methods adapted from the [QuIP](https://github.com/jerry-chee/QuIP) repository.
