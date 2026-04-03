@@ -1,3 +1,4 @@
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
 *.pyo
@@ -7,8 +8,56 @@ __pycache__/
 *.o
 dist/
 build/
-.env
+
+# ── Model weights ─────────────────────────────────────────────────────────────
 *.pt
 *.pth
 weights/
+
+# ── Secrets & tokens ──────────────────────────────────────────────────────────
+.env
+token_hf.txt
+*.token
+
+# ── Generated experiment results ──────────────────────────────────────────────
+results/
+eval_results_*.json
+
+# ── Generated graphs & reports ────────────────────────────────────────────────
+graphs/
+*.pdf
+*.docx
+
+# ── Report generator scripts (not part of the PTQ pipeline) ───────────────────
+generate_report.py
+generate_report_v2.py
+generate_docx_report.py
+plot_results.py
+
+# ── Generated text outputs ────────────────────────────────────────────────────
+layer_stats_report.txt
+*.log
+
+# ── Docker ────────────────────────────────────────────────────────────────────
+Dockerfile
+
+# ── Mixed precision experiments (secondary, not core pipeline) ────────────────
+run_mixed_precision.sh
+
+# ── Analysis scripts (not part of pipeline) ───────────────────────────────────
+layer_stats.py
+generate_graphs.py
+
+# ── Images (original repo reference diagrams, large binaries) ─────────────────
+images/
+
+# ── IDE & OS ──────────────────────────────────────────────────────────────────
 .DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# ── Claude Code local settings ────────────────────────────────────────────────
+.claude/

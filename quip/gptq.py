@@ -5,8 +5,8 @@ import torch
 import torch.nn as nn
 import transformers
 
-from method import QuantMethod
-from quant import *
+from .method import QuantMethod
+from .quant import *
 
 DEBUG = False
 

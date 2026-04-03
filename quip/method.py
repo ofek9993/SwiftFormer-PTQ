@@ -7,8 +7,8 @@ import scipy
 import scipy.stats
 import math
 
-from quant import Quantizer
-from hadamard_rotation import rand_ortho_hadamard  # NEW: Import Hadamard
+from .quant import Quantizer
+from .hadamard_rotation import rand_ortho_hadamard
 
 DEBUG = False
 

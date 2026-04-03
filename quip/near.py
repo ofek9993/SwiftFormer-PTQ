@@ -1,5 +1,5 @@
 import time
-from method import QuantMethod
+from .method import QuantMethod
 
 
 class Nearest(QuantMethod):

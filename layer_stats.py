@@ -37,10 +37,8 @@ import torch
 import torch.nn as nn
 from io import StringIO
 
-# Add workspace to path so we can import our QuIP PTQ utilities
-sys.path.insert(0, '/workspace')
 from transformers import AutoModelForImageClassification
-from swiftformer_quip_ptq import classify_layer
+from swiftformer_ptq import classify_layer
 
 
 # =============================================================================
