@@ -28,7 +28,6 @@ WBITS="4 3 2"
 NSAMPLES_RTN=1000
 NSAMPLES_CALIB=128
 NSAMPLES_EVAL=$((1000 - 128))   # 49872 eval + 128 calib = full 50K val set
-DATASET="imagenet_hf"
 BATCH=32
 
 for LAYERS in linear linear_pw; do
@@ -56,7 +55,7 @@ $PYTHON $SCRIPT \
   --method rtn \
   --wbits $WBITS \
   --layers $LAYERS \
-  --dataset $DATASET \
+  \
   --hf_token "$TOKEN" \
   --nsamples $NSAMPLES_RTN \
   --batch_size $BATCH \
@@ -77,7 +76,7 @@ $PYTHON $SCRIPT \
   --nsamples_calib $NSAMPLES_CALIB \
   --rescale \
   --seed $SEED \
-  --dataset $DATASET \
+  \
   --hf_token "$TOKEN" \
   --nsamples $NSAMPLES_EVAL \
   --batch_size $BATCH \
@@ -100,7 +99,7 @@ $PYTHON $SCRIPT \
   --nsamples_calib $NSAMPLES_CALIB \
   --rescale \
   --seed $SEED \
-  --dataset $DATASET \
+  \
   --hf_token "$TOKEN" \
   --nsamples $NSAMPLES_EVAL \
   --batch_size $BATCH \
@@ -122,7 +121,7 @@ $PYTHON $SCRIPT \
   --nsamples_calib $NSAMPLES_CALIB \
   --rescale \
   --seed $SEED \
-  --dataset $DATASET \
+  \
   --hf_token "$TOKEN" \
   --nsamples $NSAMPLES_EVAL \
   --batch_size $BATCH \
@@ -141,7 +140,7 @@ $PYTHON $SCRIPT \
   --layers $LAYERS \
   --rescale \
   --seed $SEED \
-  --dataset $DATASET \
+  \
   --hf_token "$TOKEN" \
   --nsamples $NSAMPLES_RTN \
   --batch_size $BATCH \

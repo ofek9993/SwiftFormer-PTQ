@@ -178,69 +178,105 @@ The original SwiftFormer repository contains `main.py` (a distributed training s
 
 ## Code Walkthrough
 
-### Entry point: `swiftformer_ptq.py`
+The entire pipeline lives in `swiftformer_ptq.py`. `main()` is the entry point and calls everything in order.
 
-`main()` runs the following sequence:
+### Step 1 — Load model from HuggingFace
 
-**Step 1 — Load model**
 ```python
 model = AutoModelForImageClassification.from_pretrained("MBZUAI/swiftformer-s")
-processor = AutoFeatureExtractor.from_pretrained("MBZUAI/swiftformer-s")
 ```
-Uses HuggingFace Transformers to load the pretrained SwiftFormer-S checkpoint directly. No local weights needed.
 
-**Step 2 — Stream ImageNet**
-```python
-dataset = load_dataset("ILSVRC/imagenet-1k", split="validation", streaming=True)
-```
-Streaming mode avoids downloading the full 150GB dataset. Evaluation runs over the full 50K validation images.
+Loads the pretrained SwiftFormer-S checkpoint directly from HuggingFace. No local weights needed. The model is a standard PyTorch `nn.Module` — all hooks and modifications are done on this live object in memory, the class definition is never touched.
 
-**Step 3 — FP32 baseline**
-Evaluates the unquantized model to get the reference accuracy.
-
-**Step 4 — Per-bitwidth quantization loop**
-For each requested bit-width:
-1. Deep-copies the FP32 model (`copy.deepcopy`)
-2. Calls `collect_hessians()` — registers forward hooks on all quantizable layers, runs 128 calibration images, accumulates `H = xᵀx`
-3. Calls `quantize_model()` — iterates over quantizable layers, calls `_quantize_one_layer()` on each
-4. Evaluates the quantized model on the full validation set
-
-**Step 5 — `_quantize_one_layer()`**
-```
-collect_hessians() → method.preproc() → gptq.fasterquant() → method.postproc()
-```
-- `preproc()`: rescale columns, apply butterfly rotation `W_rot = U @ W @ Vᵀ`
-- `fasterquant()`: GPTQ or RTN depending on `--gptq` flag
-- `postproc()`: un-rotate `W = Uᵀ @ W_quant @ V`, restore original shape for Conv2d
-
-**Step 6 — Save results**
-Per-bitwidth metrics (Top-1, cosine similarity, KL divergence, MAE, top5 consistency) are written to a JSON file.
-
-### Layer classification: `classify_layer()` (line 302)
+### Step 2 — Stream ImageNet from HuggingFace
 
 ```python
-def classify_layer(name, module):
+calib_loader, eval_loader = build_dataloaders(args)
+```
+
+`build_dataloaders()` opens a streaming connection to `ILSVRC/imagenet-1k` using your HF token — no full 150GB download. It fetches exactly `n_calib + n_eval` images in one pass, materialises them as a Python list, then slices:
+- `items[:n_calib]` → `calib_loader` (128 images for Hessian collection)
+- `items[n_calib:]` → `eval_loader` (up to 49872 images for accuracy measurement)
+
+Both loaders apply standard ImageNet preprocessing: resize → center crop → normalise with the dataset-wide mean/std. These exact numbers are what SwiftFormer was trained on — wrong values here collapse accuracy.
+
+### Step 3 — FP32 baseline
+
+```python
+fp32_logits, fp32_acc = evaluate(copy.deepcopy(model), eval_loader, device)
+```
+
+Runs the unquantized model on the full eval set. The raw logits `[N, 1000]` are saved — later `compute_metrics()` diffs the FP32 and quantized logit tensors directly, so FP32 inference only runs once regardless of how many bitwidths are tested.
+
+### Step 4 — Per-bitwidth quantization loop
+
+For each bit-width in `--wbits`:
+
+```python
+quant_model = copy.deepcopy(model)   # fresh FP32 copy each time
+quantize_model(quant_model, wbits, ...)
+quant_logits, quant_acc = evaluate(quant_model, eval_loader, device)
+metrics = compute_metrics(fp32_logits, quant_logits, fp32_acc, quant_acc)
+```
+
+The model is deep-copied so each bitwidth experiment starts from clean FP32 weights. The seed is reset before each run so butterfly rotation matrices are identical across bitwidths — making results directly comparable.
+
+### Step 5 — Layer classification: `classify_layer()`
+
+Before quantizing anything, `find_quantizable_layers()` walks `model.named_modules()` and calls `classify_layer()` on each module:
+
+```python
+def classify_layer(name, module, layers):
     if isinstance(module, nn.Linear):
-        return "quantize"                       # always quantize Linear
-    if isinstance(module, nn.Conv2d):
-        if module.kernel_size == (1, 1) and module.groups == 1:
-            return "quantize"                   # PW-Conv: equivalent to Linear
-        return "skip"                           # DW-Conv or spatial kernel
-    return "skip"
+        return True                              # always quantize
+    if isinstance(module, nn.Conv2d) and layers == 'linear_pw':
+        is_pointwise = (module.kernel_size == (1,1) and
+                        module.groups != module.in_channels)
+        return is_pointwise                      # PW-Conv only
+    return False                                 # skip everything else
 ```
 
-The `--layers` argument controls scope:
-- `linear` — only `nn.Linear` layers
-- `linear_pw` — `nn.Linear` + 1×1 pointwise `Conv2d`
-- `all` — all Conv2d (not recommended; DW-Conv rotation is geometrically incorrect)
+`--layers linear` → only `nn.Linear` (18 layers, ~13% of params)  
+`--layers linear_pw` → adds 1×1 PW-Conv on top (total ~92% of params)
 
-### Hessian collection: `collect_hessians()` (line 363)
+DW-Conv and 3×3 Conv are always skipped — rotation mixes values across spatial positions, which is geometrically incorrect for those layer types.
 
-Registers a forward hook on each quantizable layer. Each hook captures the input tensor `x` and accumulates:
+### Step 6 — Hessian collection: `collect_hessians()`
+
+When `--calib` is set, PyTorch forward hooks are registered on every quantizable layer **before any quantization happens**:
+
 ```python
-H += x.reshape(-1, x.shape[-1]).T @ x.reshape(-1, x.shape[-1])
+def hook(module, inp, out):
+    qm.add_batch(inp[0].data, out.data)   # H += xᵀx inside add_batch
+
+module.register_forward_hook(hook)
 ```
-After 128 batches the hook is removed and `H /= nsamples`. For Conv2d layers with 1×1 kernels, input is squeezed from `[B, C, 1, 1]` to `[B, C]` before accumulation.
+
+128 calibration images are then run through the model normally. Each hook fires automatically and accumulates `H += xᵀx` into the `QuantMethod` wrapper object `qm` that lives alongside the module. After all images are processed the hooks are removed — the model is untouched. This works on any pretrained model without modifying its source code, because `register_forward_hook` is a standard PyTorch runtime feature available on every `nn.Module`.
+
+### Step 7 — Per-layer quantization: `_quantize_one_layer()`
+
+Each quantizable layer goes through four steps inside `quip/`:
+
+```
+preproc()      rescale columns using H diagonal
+               W_rot = U @ W @ Vᵀ  (butterfly rotation)
+
+fasterquant()  RTN: round each weight to nearest integer
+               GPTQ: column-by-column with Cholesky-inverted H
+
+postproc()     W = Uᵀ @ W_quant @ V  (un-rotate)
+               reshape back to [out,in,1,1] if Conv2d
+```
+
+`preproc()` and `postproc()` live in `quip/method.py`. `fasterquant()` is implemented in `quip/gptq.py` (GPTQ) or `quip/near.py` (RTN). After `postproc()`, the layer's `weight.data` is replaced in-place with the quantized weights — the model graph is unchanged.
+
+### Step 8 — Metrics and output
+
+`compute_metrics()` compares the two logit tensors `[N, 1000]` and returns: accuracy drop, cosine similarity, KL divergence, logit MAE, Top-1 and Top-5 prediction consistency.
+
+Results are written to a JSON file whose name encodes the full experiment config, e.g.:  
+`eval_results_in1khf_quip_linearpw_gptq_calib128_rescale_n49872.json`
 
 ---
 
@@ -306,7 +342,7 @@ python swiftformer_ptq.py \
 | Argument | Description |
 |----------|-------------|
 | `--method rtn/quip` | `rtn`: naive round-to-nearest; `quip`: enables rotation + Hessian pipeline |
-| `--layers linear/linear_pw/all` | Which layer types to quantize |
+| `--layers linear/linear_pw` | Which layer types to quantize |
 | `--wbits 4 3 2` | Bit-widths to evaluate (space-separated, runs each in sequence) |
 | `--gptq` | Use GPTQ error compensation instead of RTN within the QuIP pipeline |
 | `--calib` | Collect Hessians from calibration data (required for rescaling and GPTQ) |
@@ -361,7 +397,6 @@ SwiftFormer-PTQ/
 ├── swiftformer_ptq.py          # Main PTQ pipeline (added — see above)
 ├── run_experiments.sh          # 5-experiment ablation script (added)
 ├── main.py                     # Original SwiftFormer training/eval entry point (unchanged)
-├── CLAUDE.md                   # Codebase notes for Claude Code
 └── README.md                   # This file
 ```
 

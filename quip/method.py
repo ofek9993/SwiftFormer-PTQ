@@ -8,7 +8,6 @@ import scipy.stats
 import math
 
 from .quant import Quantizer
-from .hadamard_rotation import rand_ortho_hadamard
 
 DEBUG = False
 
@@ -191,10 +190,6 @@ class QuantMethod:
             elif preproc_proj_extra == 2:
                 U = rand_ortho_butterfly_nopermute(w.shape[0]).to(torch.float32).to(w.device)
                 V = rand_ortho_butterfly_nopermute(w.shape[1]).to(torch.float32).to(w.device)
-            elif preproc_proj_extra == 3:
-                # NEW: Hadamard rotation (Option 3)
-                U = rand_ortho_hadamard(w.shape[0]).to(torch.float32).to(w.device)
-                V = rand_ortho_hadamard(w.shape[1]).to(torch.float32).to(w.device)
             #EH = torch.linalg.eigh(H)
             #H = (EH.eigenvectors @ torch.diag(EH.eigenvalues.relu() * H.shape[0] / (EH.eigenvalues.relu().sum() + 1e-8) + 1e-2) @ EH.eigenvectors.T).to(w.device)
             #H = H.to(torch.float32)
@@ -213,8 +208,8 @@ class QuantMethod:
             max_entry_V = self.projV.abs().max().item()
             mu_V = max_entry_V * math.sqrt(M)
 
-            print(f"   [Incoherence Check] N={N}, Max|U|={max_entry_U:.6f} => mu_U={mu_U:.4f}")
-            print(f"   [Incoherence Check] M={M}, Max|V|={max_entry_V:.6f} => mu_V={mu_V:.4f}")
+            #print(f"   [Incoherence Check] N={N}, Max|U|={max_entry_U:.6f} => mu_U={mu_U:.4f}")
+            #print(f"   [Incoherence Check] M={M}, Max|V|={max_entry_V:.6f} => mu_V={mu_V:.4f}")
             # ------------------------------------------------
             # Store rotated weight as 2D (quantizer works on 2D); postproc will reshape
             self.layer.weight.data = w.to(self.layer.weight.data.dtype)
@@ -311,8 +306,8 @@ class QuantMethod:
                       @ (real_full_W - real_quant_W).T).trace().item()
         self.Hmag = self.H.max().item()
         # Check the scale to confirm the math
-        print(f"DEBUG: Average Scale: {self.quantizer.scale.mean().item():.6f}")
-        print(f"DEBUG: Max Scale: {self.quantizer.scale.max().item():.6f}")
+        #print(f"DEBUG: Average Scale: {self.quantizer.scale.mean().item():.6f}")
+        #print(f"DEBUG: Max Scale: {self.quantizer.scale.max().item():.6f}")
         # [FIX] Compute Spatial Error Stats for the Graph
         diff_spatial = (real_full_W - real_quant_W).abs().flatten()
         self.monitor['spatial_max'] = diff_spatial.max().item()
